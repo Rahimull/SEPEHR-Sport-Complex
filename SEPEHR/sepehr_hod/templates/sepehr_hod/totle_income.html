@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% block title %}
+SEPEHR | Income 
+{% endblock title%}
+{% load static %}
+{% block page_title %}
+<h3 id="price">Total Income Section </ id="price"> 
+{% endblock page_title%}
+{% block main_content %}
+<section class="content">
+<div class="container-fluid">
+    <!-- /.row -->
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-tools">
+
+              <div class="input-group input-group-sm">
+                
+                <span for="">Start:</span>
+                <input type="date" id="start" onchange="myfunction()" name="start" class="form-control float-left" placeholder="Start" style="width: 200px; margin:0 10px 0 10px">
+                <span for="">End:</span>
+                <input type="date" onchange="myfunction()" id="end" value="{{today | date:'Y-m-d'}}" name="end" class="form-control float-left" placeholder="End" style="width: 200px; margin:0 10px 0 10px">
+                <input type="text" id="income_search" name="income_search" class="form-control float-left" style="width: 150px;" placeholder="Search Name">
+                
+                <div class="input-group-append">
+                  <button type="submit" class="btn btn-default">
+                    <i class="fas fa-search"></i>
+                  </button>
+                </div>
+                
+              </div>
+            </div>
+            
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body table-responsive p-0">
+            <div class="form-group">
+              {% if messages %}
+                {% for message in messages %}
+                {% if message.tags == "error" %}
+                <div class="alert alert-danger" style="margin-top:10px;">{{ message }}</div>
+                {% endif %}
+                 {% if message.tags == "success" %}
+                <div class="alert alert-success" style="margin-top:10px;">{{ message }}</div>
+                {% endif %}
+      
+                {% endfor %}
+              {% endif%}
+      
+              </div>
+            <table class="table table-hover text-nowrap">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Title</th>
+                  <th>Price</th>
+                  <th>Code</th>
+                  <th>Date</th>
+                  <th>Day</th>
+                </tr>
+              </thead>
+              <tbody id="income">
+              {% for i in Income %}
+                <tr>
+                  <td>{{i.id}}</td>
+                  <td>{{i.name}}</td>
+                  <td>{{i.title}}</td>
+                  <td>{{i.price}}</td>
+                  <td>{{i.code}}</td>
+                  <td>{{i.date}}</td>
+                  <td>{{i.day}}</td>
+                </tr>
+              {% endfor %}
+              
+                
+              </tbody>
+            </table>
+          </div>
+        
+          <!-- /.card-body -->
+        </div>
+        <!-- /.card -->
+      </div>
+    </div>
+        <!-- /.row -->
+
+</div>
+{% if Income.has_other_pages %}
+<div class="container mb-3">
+  <div class="row">
+    <div class="col d-flex justify-content-center ">
+      <nav>
+        <ul class="pagination">
+         {% if Income.has_previous %}
+         <li class="page-item"><a href="?page={{1}}" class="page-link">first</a></li>
+         <li class="page-item">
+           <a href="?page={{Income.previous_page_number}}" class="page-link">
+            <span aria-hidden="true">&laquo;</span>
+           </a></li>
+         {% endif %}
+         {% for i in Income.paginator.page_range %}
+         {% if Income.number == i %}
+         <li class="page-item active"><a href="?page={{i}}" class="page-link">{{i}}</a></li>
+         {% else %}
+         <li class="page-item"><a href="?page={{i}}" class="page-link">{{i}}</a></li>
+         {% endif %}
+         {% endfor %}
+
+         {% if Income.has_next %}
+         <li class="page-item">
+           <a href="?page={{Income.next_page_number}}" class="page-link">
+            <span aria-hidden="true">&raquo;</span>
+           </a>
+          </li>
+          <li class="page-item"><a href="?page={{Income.paginator.pages_num}}" class="page-link">last</a></li>
+         {% endif %}
+          
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+</section>
+{% endblock main_content %}
+{% block custom_js %}
+<script>
+  // Search by name
+  var data = {{ data | safe }};
+  const income_search = document.getElementById('income_search')
+  let filteredArr = []
+  income_search.addEventListener('keyup', (e) =>{
+    income.innerHTML = ""
+    filteredArr = data.filter(info=> info['name'].includes(e.target.value))
+    console.log(filteredArr)
+    if (filteredArr.length > 0){
+      filteredArr.map(info=>{
+        income.innerHTML +='<tr>'
+        income.innerHTML += `<td>${info['id']}</td><td>${info['name']}</td> <td>${info['title']}</td><td>${info['price']}</td><td>${info['code']}</td><td>${info['date']}</td><td>${info['day']}</td>`
+        income.innerHTML +='</tr>'
+      })
+    }
+    else {
+      income.innerHTML = '<b>Result is not found...</b><br>'
+    }
+  })
+
+
+  // The get data by date range
+ 
+  function myfunction(){
+    var data = {{data | safe }}
+    var end = document.getElementById("end").value;
+    var start = document.getElementById("start").value;
+    var price = 0
+    var result = data.filter(function(a){
+    if((a.date) > start && (a.date) <= end){
+      price += a.price
+      return a.price;
+    } 
+    else{
+      return 0;
+    }  
+    
+    });
+    document.getElementById("price").innerHTML ="Total Price : "+price;
+  }
+</script>
+
+{% endblock custom_js %}

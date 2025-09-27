@@ -1,0 +1,192 @@
+{% load static %}
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+  <!-- Brand Logo -->
+  
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <!-- Sidebar user panel (optional) -->
+    <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+      <div class="image">
+        <img src="{% static 'dist/img/AdminLTELogo.png' %}" class="img-circle elevation-2" alt="User Image">
+      </div>
+      <div class="info">
+        <a href="{% url 'sepehr_hod:admin_profile' %}" class="d-block">{{user.username}}</a>
+      </div>
+    </div>
+
+    <!-- SidebarSearch Form -->
+    <div class="form-inline">
+      <div class="input-group" data-widget="sidebar-search">
+        <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
+        <div class="input-group-append">
+          <button class="btn btn-sidebar">
+            <i class="fas fa-search fa-fw"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+<nav class="mt-2">
+    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+      <!-- Add icons to the links using the .nav-icon class
+           with font-awesome or any other icon font library -->
+      <li class="nav-item menu-open">
+        
+        <ul class="nav nav-treeview">
+          <li class="nav-item menu-open">
+            {% url 'sepehr_hod:add_manager' as add_manager %}
+            <a href="{{ add_manager }}"  class="nav-link{% if request.path == add_manager %} active {% endif %} ">
+               
+              <i class="nav-icon fas fa-edit"></i>
+              <p>
+                Add Manager
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'sepehr_hod:manage_manager' as manage_manager %}
+            {% url 'sepehr_hod:edit_manager' manager_id=id as edit_manager %}
+            <a href="{{manage_manager}}" class="nav-link {%if request.path == manage_manager %} active {% endif %} {% if request.path == edit_manager %} active {% endif %}">
+              <i class="nav-icon fas fa-edit"></i>
+              <p>
+              Manage Manager
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'sepehr_hod:add_employee' as add_employee %}
+            <a href="{{ add_employee }}" class="nav-link {% if request.path == add_employee %} active {% endif%}">
+              <i class="nav-icon fas fa-user-alt"></i>
+              <p>
+                Add Employee
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'sepehr_hod:manage_employee' as manage_employee %}
+            {% url 'sepehr_hod:edit_employee'  employee_id=id as edit_employee %}
+            <a href="{{manage_employee}}" class="nav-link {%if request.path == manage_employee %} active {% endif %} {%if request.path == edit_employee %} active {% endif %}">
+              <i class="nav-icon fas fa-user-alt"></i>
+              <p>
+                Manage Employee
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'football:add_football' as add_football %}
+            <a href="{{ add_football }}" class="nav-link {% if request.path == add_football %} active {% endif %}">
+              <i class='fas fa-futbol' style='font-size:24px'></i>
+
+
+              <p>Add Football</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'football:manage_football' as manage_football %}
+            {% url 'football:edit_football' id=id as edit_football %}
+            <a href="{{manage_football}}" class="nav-link {% if request.path == manage_football %} active {% endif %}">
+              <i class="fas fa-futbol" style='font-size:24px'></i>
+              <p>Manage Football</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'snooker:add_snooker' as add_snooker %}
+            <a href="{{add_snooker}}" class="nav-link {% if request.path == add_snooker %} active {% endif %}">
+              <i class="far fa-circle nav-icon"  style="font-size: 25px;"></i>
+              <p>Add Snooker</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'snooker:manage_snooker' as manage_snooker %}
+            {% url 'snooker:edit_snooker' id=id as edit_snooker %}
+            <a href="{{manage_snooker}}" class="nav-link {% if request.path == manage_snooker %} active {% endif %}">
+              <i class="far fa-circle nav-icon"  style="font-size: 25px;"></i>
+              <p>
+                Manage Snooker
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'pool:add_pool' as add_pool %}
+            <a href="{{add_pool}}" class="nav-link {% if request.path == add_pool %} active {% endif %}">
+              <i class="fas fa-swimmer" style="font-size: 20px;"></i>
+              <p>Add Pool</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'pool:manage_pool' as manage_pool %}
+            {% url 'pool:edit_pool' id=id as edit_pool %}
+            <a href="{{manage_pool}}" class="nav-link {% if request.path == manage_pool %} active {% endif %}">
+              <i class="fas fa-swimmer nav-icon" style="font-size: 22px;"></i>
+              <p>
+                Manage pool
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'restaurant:add_restaurant' as add_restaurant %}
+            <a href="{{add_restaurant}}" class="nav-link {% if request.path == add_restaurant %} active {% endif %}">
+              <i class="nav-icon fas fa-utensils"></i>
+              <p>Add Order</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'restaurant:manage_restaurant' as manage_restaurant %}
+            {% url 'restaurant:edit_restaurant' id=id as edit_restaurant %}
+            <a href="{{manage_restaurant}}" class="nav-link {% if request.path == manage_restaurant %} active {% endif %}">
+              <i class="nav-icon fas fa-hotel"></i>
+              <p>
+                Manage Order
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'sepehr_hod:total_income' as total_income %}
+            <a href="{{total_income}}" class="nav-link {% if request.path == total_income %} active {% endif %}">
+              <i class="nav-icon fa fa-fw fa-credit-card"></i>
+              <p>
+                Income Table      
+              </p>
+            </a>
+          </li>
+          
+          <li class="nav-item">
+            {% url 'sepehr_hod:add_expense' as add_expense %}
+            <a href="{{add_expense}}" class="nav-link {% if request.path == add_expense %} active {% endif %}">
+              <i class="nav-icon fa fa-fw fa-credit-card"></i>
+              <p>
+                Add Expense     
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'sepehr_hod:manage_expense' as manage_expense %}
+            <a href="{{manage_expense}}" class="nav-link {% if request.path == manage_expense %} active {% endif %}">
+              <i class="nav-icon fa fa-fw fa-credit-card"></i>
+              <p>
+               Expense List    
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            {% url 'sepehr_hod:attendance' as attendance %}
+            {% url 'sepehr_hod:attendance_list' as attendance_list %}
+            <a href="{{attendance}}" class="nav-link {% if request.path == attendance %} active {% endif %} {% if request.path == attendance_list %} active {% endif %}">
+              <i class="nav-icon fa fa-fw fa-credit-card"></i>
+              <p>
+                Staff Attendance  
+              </p>
+            </a>
+          </li>
+        </ul>
+      </li>
+      
+      
+      
+    </ul>
+    
+  </nav>
+    <!-- /.sidebar-menu -->
+  </div>
+  <!-- /.sidebar -->
+</aside>

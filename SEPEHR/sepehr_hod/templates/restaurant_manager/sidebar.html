@@ -1,0 +1,103 @@
+{% load static %}
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+  <!-- Brand Logo -->
+  
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <!-- Sidebar user panel (optional) -->
+    <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+      <div class="image">
+        <img src="{% static 'dist/img/AdminLTELogo.png' %}" class="img-circle elevation-2" alt="User Image">
+      </div>
+      <div class="info">
+        <a href="{% url 'sepehr_hod:restaurant_manager_profile' %}" class="d-block">{{user.username}}</a>
+      </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    
+    <nav class="mt-2">
+      <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+        <!-- Add icons to the links using the .nav-icon class
+            with font-awesome or any other icon font library -->
+        <li class="nav-item menu-open">
+          
+          <ul class="nav nav-treeview">
+            
+            <li class="nav-item">
+              {% url 'sepehr_hod:restaurant_manager_add_employee' as restaurant_manager_add_employee %}
+              <a href="{{ restaurant_manager_add_employee }}" class="nav-link {% if request.path == restaurant_manager_add_employee %} active {% endif%}">
+                <i class="nav-icon fas fa-user-alt"></i>
+                <p>
+                  Add Employee
+                </p>
+              </a>
+            </li>
+            <li class="nav-item">
+              {% url 'sepehr_hod:restaurant_manager_manage_employee' as restaurant_manager_manage_employee %}
+              {% url 'sepehr_hod:restaurant_manager_edit_employee'  employee_id=id as restaurant_manager_edit_employee %}
+              <a href="{{restaurant_manager_manage_employee}}" class="nav-link {%if request.path == restaurant_manager_manage_employee %} active {% endif %} {%if request.path == restaurant_manager_edit_employee %} active {% endif %}">
+                <i class="nav-icon fas fa-user-alt"></i>
+                <p>
+                  Manage Employee
+                </p>
+              </a>
+            </li>
+            <li class="nav-item">
+              {% url 'sepehr_hod:restaurant_manager_add_restaurant' as restaurant_manager_addr_retaurant %}
+              <a href="{{ restaurant_manager_addr_retaurant }}" class="nav-link {% if request.path == restaurant_manager_addr_retaurant %} active {% endif %}">
+                <i class='fas fa-futbol' style='font-size:24px'></i>
+
+
+                <p>Add Order</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              {% url 'sepehr_hod:restaurant_manager_manage_restaurant' as manager_retaurant %}
+              {% url 'sepehr_hod:restaurant_manager_editr_retaurant' id=id as editr_retaurant %}
+              <a href="{{manager_retaurant}}" class="nav-link {% if request.path == manager_retaurant %} active {% endif %}">
+                <i class="fas fa-futbol" style='font-size:24px'></i>
+                <p>Manage Order</p>
+              </a>
+            </li>
+            
+            <li class="nav-item">
+              {% url 'sepehr_hod:restaurant_manager_inocme' as restaurant_manager_inocme %}
+              <a href="{{restaurant_manager_inocme }}" class="nav-link {% if request.path == restaurant_manager_inocme %} active {% endif %}">
+                <i class="nav-icon fa fa-fw fa-credit-card"></i>
+                <p>
+                  Income Table      
+                </p>
+              </a>
+            </li>
+            <li class="nav-item">
+              {% url 'sepehr_hod:restaurant_manager_monthly_income_list' as restaurant_manager_monthly_income_list %}
+              <a href="{{restaurant_manager_monthly_income_list}}" class="nav-link {% if request.path == restaurant_manager_monthly_income_list %} active {% endif %}">
+                <i class="nav-icon fa fa-fw fa-credit-card"></i>
+                <p>
+                  Monthly Income       
+                </p>
+              </a>
+            </li>
+            <li class="nav-item">
+              {% url 'sepehr_hod:restaurant_manager_daily_income_list' as restaurant_manager_daily_income_list %}
+              <a href="{{restaurant_manager_daily_income_list}}" class="nav-link {% if request.path == restaurant_manager_daily_income_list %} active {% endif %}">
+                <i class="nav-icon fa fa-fw fa-credit-card"></i>
+                <p>
+                  Daily Income      
+                </p>
+              </a>
+            </li>
+          </ul>
+        </li>
+        
+        
+      </ul>
+      
+    </nav>
+    
+    <!-- /.sidebar-menu -->
+  </div>
+  <!-- /.sidebar -->
+</aside>

@@ -1,0 +1,138 @@
+{% extends 'restaurant_manager/base.html' %}
+{% block title %}
+SEPEHR | Restaurant Manger
+{% endblock title %}
+{% block page_title %}
+Edit Manager Profile
+{% endblock page_title %}
+{% block main_content %}
+<section class="content">
+  <div class="container-fluid">
+      <div class="card card-primary">
+        <div class="card-header">
+          <h3 class="card-title"> Edit Manager Profile</h3>
+        </div>
+        <div class="card-body">
+            <div class="form-group">
+                {% if messages %}
+                {% for i in messages %}
+                {% if i.tags == "error" %}
+                <div class="alert alert-danger">{{i}}</div>
+                {% endif %}
+                {% if i.tags == "success" %}
+                <div class="alert alert-success">{{i}}</div>
+                {% endif %}
+                {% endfor %}
+                {% endif %}
+
+
+            </div>
+            <form action="{% url 'sepehr_hod:restaurant_manager_profile_save' %}" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                <label>Email Address</label>
+                <input value="{{user.admin.email}}" disabled type="email" id="id_email" autocomplete="off" name="email" placeholder="Enter Email" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>User Name</label>
+                <input type="text" value="{{user.admin.username}}" disabled  id="username_id" autocomplete="off" name="username" placeholder="Enter User" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Department </label>
+                <input type="text" value="{{user.department}}" disabled  id="department" autocomplete="off" name="department" placeholder="Enter Department" class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label>First Name</label>
+                <input type="text" value="{{user.admin.first_name}}" maxlength="30" name="first_name" placeholder="Enter First name" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Last Name</label>
+                <input type="text"  name="last_name" maxlength="30" placeholder="Enter Last Name" value="{{user.admin.last_name}}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text"  name="phone" maxlength="30" placeholder="Enter Phone Number" value="{{user.admin.phone}}" class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="text" name="password" maxlength="30" placeholder="Fill Only If You want Change Password" class="form-control">
+            </div>
+            <div class="form-footer">
+                <button type="submit" class="btn btn-primary btn-block">Update Admin Profile</button>
+            </div>
+            </form>
+
+        </div>
+      </div>
+      
+  </div>
+</section>
+{% endblock main_content %}
+{% block custom_js %}
+<script>
+    $(document).ready(function(){
+        $("#id_email").keyup(function(){
+            var email=$(this).val();
+            if(email != ""){
+                $.ajax({
+                    url:"{% url 'sepehr_hod:restaurant_manager_email_check_exists' %}",
+                    type:'POST', 
+                    data:{email:email}
+
+            })
+            
+            .done(function(response){
+                console.log(response);
+
+                if(response =="True"){
+                    $(".email_error").remove();
+                    $("<span class='email_error' style='color:red; font-weight:bold; padding:5px'> Email is not Avilabl</span>").insertAfter("#id_email");
+                    
+                }
+                else{
+                    $(".email_error").remove();
+                    $("<span class='email_error' style='font-weight:bold; color:green; padding:5px;'>Email is Avilable </span>").insertAfter('#id_email');
+                }
+            })
+            .fail(function(){
+                console.log("failed");
+            })
+            }
+            else{
+                $(".email_error").remove();
+            }
+
+        });
+        
+        $("#username_id").keyup(function(){
+            var username = $(this).val();
+            if(username !=""){
+                $.ajax({
+                    url:'{% url "sepehr_hod:restaurant_manager_username_check_exists" %}',
+                    type:'POST',
+                    data:{username:username}
+                })
+                .done(function(response){
+                    if(response=="True"){
+                        $(".usernam_error").remove()
+                        $("<span class='usernam_error' style='font-weight:bold; paddin:5px; color:red; '>User Name is Not Avilable </span>").insertAfter("#username_id");
+                    }
+                    else{
+                        $(".usernam_error").remove()
+                        $("<span class='usernam_error' style='font-weight:bold; paddin:5px; color:green; '>User Name is Avilable </span>").insertAfter("#username_id");
+                    }
+                })
+                .fail(function(){
+                    console.log("Failed");
+                })
+            }
+            else{
+                $(".usernam_error").remove()
+            }
+        });
+        
+    });
+</script>
+{% endblock custom_js %}

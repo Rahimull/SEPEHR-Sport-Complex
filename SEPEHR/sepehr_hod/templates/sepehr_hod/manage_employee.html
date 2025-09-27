@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}
+SEPEHR | Manage Employee
+{% endblock title%}
+{% block title_page %}
+Manage Employee Page
+{% endblock title_page %}
+{% block main_content %}
+<section class="content">
+  <div class="container-fluid">
+      <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Employee Table </h3>
+
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover text-nowrap">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Email</th>
+                      <th>First Name</th>
+                      <th>Last Name</th>
+                      <th>User Name</th>
+                      <th>Phone</th>
+                      <th>Job</th>
+                      <th>Gender</th>
+                      <th>Salary</th>
+                      <th>Edit</th>
+                      <th>Delete</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                    {% for i in employee %}
+                    <tr>
+                      <td>{{i.id}}</td>
+                      <td>{{i.admin.email}}</td>
+                      <td>{{i.admin.first_name}}</td>
+                      <td>{{i.admin.last_name}}</td>
+                      <td>{{i.admin.username}}</td>
+                      <td>{{i.phone}}</td>
+                      <td>{{i.job}}</td>
+                      <td>{{i.Gender}}</td>
+                      <td>{{i.salary}}</td>
+                      <td><a href="{% url 'sepehr_hod:edit_employee' i.admin.id %}" class="btn btn-success">Edit</a></td>
+                      <td><button class="btn btn-danger" onclick="employee_deletes({{i.admin.id}})" >Delete</button></td>
+
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+  </div>
+</section>
+{% endblock main_content %}
+{% block custom_js %}
+<script>
+  function employee_deletes(id){
+    let confirmation = confirm("Are You Sure")
+    if(confirmation){
+      var employee_id = id
+      $.ajax({
+        url:'{% url "sepehr_hod:delete_employee" %}',
+        type:'POST',
+        data:{employee_id:employee_id}
+      })
+      .done(function(response)
+      {
+        alert(response)
+        location.reload()
+      })
+      .fail(function(){
+        alert("Failed To Delete Employee")
+      })
+      
+    }
+  }
+</script>
+{% endblock custom_js %}

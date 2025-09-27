@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block title %}
+SEPEHR | Manage Expense
+{% endblock title%}
+{% block title_page %}
+Manage Expens List
+{% endblock title_page %}
+{% block main_content %}
+<section class="content">
+  <div class="container-fluid">
+      <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Expens Table</h3>
+                <div class="card-tools">
+                  <div class="input-group input-group-sm" style="width: 150px;">
+                    <input type="text" id="expense_search" name="expense_search" class="form-control float-left" placeholder="Search Name">
+    
+                    <div class="input-group-append">
+                      <button type="submit" class="btn btn-default">
+                        <i class="fas fa-search"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              
+              <!-- /.card-header -->
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover text-nowrap">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>name</th>
+                      <th>Type</th>
+                      <th>details</th>
+                      <th>price</th>
+                      <th>department</th>
+                      <th>count</th>
+                      <th>Total Price</th>
+                      <th>By Who</th>
+                      <th>date</th>
+                      <th>Edit</th>
+                      <th>Delete</th>
+                    </tr>
+                  </thead>
+                  <tbody id="expense_id">
+                    {% for i in expense %}
+                    <tr>
+                      <td>{{i.id}}</td>
+                      <td>{{i.name}}</td>
+                      <td>{{i.type}}</td>
+                      <td>{{i.details}}</td>
+                      <td>{{i.price}}</td>
+                      <td>{{i.department}}</td>
+                      <td>{{i.count}}</td>
+                      <td>{{i.total_price}}</td>
+                      <td>{{i.byWho.admin.username}}</td>
+                      <td>{{i.date}}</td>
+                      <td><a href="{% url 'sepehr_hod:edit_expense' i.id %}" class="btn btn-success">Edit</a></td>
+                      <td><button class="btn btn-danger" onclick="delete_expense({{i.id}})">Delete</button></td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+  </div>
+  {% if expense.has_other_pages %}
+<div class="container mb-3">
+  <div class="row">
+    <div class="col d-flex justify-content-center ">
+      <nav>
+        <ul class="pagination">
+         {% if expense.has_previous %}
+         <li class="page-item"><a href="?page={{1}}" class="page-link">first</a></li>
+         <li class="page-item">
+           <a href="?page={{expense.previous_page_number}}" class="page-link">
+            <span aria-hidden="true">&laquo;</span>
+           </a></li>
+         {% endif %}
+         {% for i in expense.paginator.page_range %}
+         {% if expense.number == i %}
+         <li class="page-item active"><a href="?page={{i}}" class="page-link">{{i}}</a></li>
+         {% else %}
+         <li class="page-item"><a href="?page={{i}}" class="page-link">{{i}}</a></li>
+         {% endif %}
+         {% endfor %}
+
+         {% if expense.has_next %}
+         <li class="page-item">
+           <a href="?page={{expense.next_page_number}}" class="page-link">
+            <span aria-hidden="true">&raquo;</span>
+           </a>
+          </li>
+          <li class="page-item"><a href="?page={{expense.paginator.pages_num}}" class="page-link">last</a></li>
+         {% endif %}
+          
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+{% endif %}
+</section>
+{% endblock main_content %}
+{% block custom_js %}
+<script>
+  // The Expense Search Section 
+  console.log('hello')
+  var data = {{ data | safe }};
+  const expense_search = document.getElementById('expense_search')
+  let filteredArr = []
+  expense_search.addEventListener('keyup', (e) =>{
+    expense_id.innerHTML = ""
+    filteredArr = data.filter(info=> info['name'].includes(e.target.value))
+    console.log(filteredArr)
+    if (filteredArr.length > 0){
+      filteredArr.map(info=>{
+        expense_id.innerHTML +='<tr>'
+        expense_id.innerHTML += `<td>${info['id']}</td><td>${info['name']}</td> <td>${info['type']}</td><td>${info['details']}</td><td>${info['price']}</td><td>${info['department']}</td><td>${info['count']}</td><td>${info['total_price']}</td><td>${info['bywho']}</td><td>${info['date']}</td>`
+        expense_id.innerHTML +='</tr>'
+      })
+    }
+    else {
+      expense_id.innerHTML = '<b>Result is not found...</b><br>'
+    }
+  })
+  function delete_expense(id){
+    var confirmationButton = confirm("Are You Sure")
+    if(confirmationButton){
+      var expense_id = id
+      $.ajax({
+        url:'{% url "sepehr_hod:delete_expense" %}',
+        type:'POST',
+        data:{expense_id:expense_id}
+      })
+      .done(function(response){
+        alert(response)
+        location.reload()
+      })
+      .fail(function(){
+        alert("Error in Sending data form UI in The Server")
+      })
+    }
+  }
+</script>
+{% endblock custom_js %}
+

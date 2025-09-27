@@ -1,0 +1,637 @@
+{% extends 'base.html' %}
+{% block title %}
+SEPEHR | HOME
+{% endblock title%}
+{% block page_title %} 
+Admin Home Page
+{% endblock page_title %}
+{% block main_content %}
+
+<section class="content">
+      <div class="container-fluid">
+          <div class="row">
+          <div class="col-lg-3 col-6">
+            <!-- small box -->
+            <div class="small-box bg-info">
+              <div class="inner">
+                
+                <h3>{{football}}</h3>
+                
+
+                <p>Total Football</p>
+              </div>
+              <div class="icon">
+                <i class="fas fa-futbol" style='font-size:40px'></i>
+              </div>
+              <a href="{% url 'football:manage_football'%}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <!-- ./col -->
+          <div class="col-lg-3 col-6">
+            <!-- small box -->
+            <div class="small-box bg-success">
+              <div class="inner">
+                <h3>{{restaurant}}</h3>
+
+                <p>Total Restaurant</p>
+              </div>
+              <div class="icon">
+                <i class="nav-icon fas fa-utensils" style="font-size: 50px;"></i>
+              </div>
+              <a href="{% url 'restaurant:manage_restaurant'%}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <!-- ./col -->
+          <div class="col-lg-3 col-6">
+            <!-- small box -->
+            <div class="small-box bg-warning">
+              <div class="inner">
+                <h3>{{pool}}</h3>
+
+                <p>Total Pool</p>
+              </div>
+              <div class="icon">
+                <i class="fas fa-swimmer" style="font-size: 50px;"></i>
+              </div>
+              <a href="{% url 'pool:manage_pool'%}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <!-- ./col -->
+          <div class="col-lg-3 col-6">
+            <!-- small box -->
+            <div class="small-box bg-danger">
+              <div class="inner">
+                <h3>{{snooker}}</h3>
+
+                <p>Total snooker</p>
+              </div>
+              <div class="icon">
+                <i class="far fa-circle nav-icon" style="font-size: 50px;"></i>
+              </div>
+              <a href="{% url 'snooker:manage_snooker'%}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <!-- ./col -->
+        </div>
+        <!-- The Income sections -->
+        <div class="row">
+          <div class="col-lg-6">
+            <div class="card card-info">
+            <div class="card-header">
+              <h3 class="card-title"> TOTAL INCOME CHART</h3>
+
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chartjs-size-monitor">
+                <div class="chartjs-size-monitor-expand">
+                  <div class="">
+                      
+                  </div>
+                </div>
+                <div class="chartjs-size-monitor-shrink">
+                  <div class="">
+
+                  </div>
+                </div>
+              </div>
+              <canvas id="pieChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%; display: block; width: 626px;" width="782" height="312" class="chartjs-render-monitor"></canvas>
+            </div>
+            <!-- /.card-body -->
+          </div>
+          
+          
+          </div>
+          <div class="col-lg-6">
+              <!-- BAR CHART -->
+          <div class="card card-info">
+            <div class="card-header">
+              <h3 class="card-title">TOTAL INCOME CHART</h3>
+
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart">
+                <canvas id="barChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+              </div>
+            </div>
+            <!-- /.card-body -->
+          </div>
+          </div>
+          
+        </div>
+
+        <div class="row">
+          <div class="col-lg-6">
+            <!-- DAILY CHART -->
+        <div class="card card-info">
+          <div class="card-header">
+            <h3 class="card-title">Daily Income Chart</h3>
+
+            <div class="card-tools">
+              <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                <i class="fas fa-minus"></i>
+              </button>
+              <button type="button" class="btn btn-tool" data-card-widget="remove">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart">
+              <canvas id="daily_chart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+            </div>
+          </div>
+          <!-- /.card-body -->
+        </div>
+        </div>
+        <div class="col-lg-6">
+          <!-- MONTHLY INCOME CHART -->
+          <div class="card card-info">
+            <div class="card-header">
+              <h3 class="card-title">Monthly Income Chart</h3>
+
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart">
+                <canvas id="monthly_chart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+              </div>
+            </div>
+            <!-- /.card-body -->
+          </div>
+          </div>
+        </div>
+
+        <!-- The Expens sectsions  -->
+        <div class="row">
+          <div class="col-lg-6">
+            <div class="card card-info">
+            <div class="card-header">
+              <h3 class="card-title"> TOTAL EXPENSE CHART</h3>
+
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chartjs-size-monitor">
+                <div class="chartjs-size-monitor-expand">
+                  <div class="">
+                      
+                  </div>
+                </div>
+                <div class="chartjs-size-monitor-shrink">
+                  <div class="">
+
+                  </div>
+                </div>
+              </div>
+              <canvas id="expense" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%; display: block; width: 626px;" width="782" height="312" class="chartjs-render-monitor"></canvas>
+            </div>
+            <!-- /.card-body -->
+          </div>
+          
+          
+          </div>
+          <div class="col-lg-6">
+              <!-- BAR CHART -->
+          <div class="card card-info">
+            <div class="card-header">
+              <h3 class="card-title">TOTAL EXPENSE CHART</h3>
+
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart">
+                <canvas id="expense_bar" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+              </div>
+            </div>
+            <!-- /.card-body -->
+          </div>
+          </div>
+          
+        </div>
+
+        <div class="row">
+          <div class="col-lg-6">
+            <!-- DAILY CHART -->
+        <div class="card card-info">
+          <div class="card-header">
+            <h3 class="card-title">Daily Expenss Chart</h3>
+
+            <div class="card-tools">
+              <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                <i class="fas fa-minus"></i>
+              </button>
+              <button type="button" class="btn btn-tool" data-card-widget="remove">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart">
+              <canvas id="daily_expense_chart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+            </div>
+          </div>
+          <!-- /.card-body -->
+        </div>
+        </div>
+        <div class="col-lg-6">
+          <!-- MONTHLY EXPENSE CHART -->
+          <div class="card card-info">
+            <div class="card-header">
+              <h3 class="card-title">Monthly Expense Chart</h3>
+
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart">
+                <canvas id="monthly_expense_chart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+              </div>
+            </div>
+            <!-- /.card-body -->
+          </div>
+          </div>
+        </div>
+      </div>  
+        
+    </section>
+{% endblock main_content %}
+
+{% block custom_js %}
+<script>
+    $(document).ready(function(){
+      var pieData = {
+        labels:[
+            'FOOTBALL',
+            'RESTAURANT',
+            'SNOOKER',
+            'POOL'
+        ],
+        datasets:[
+          {
+            data:{{ totle_income }},
+            backgroundColor : ['#17a2b8','#28a745','#dc3545','#ffc107']
+          }
+        ]
+      };
+      var pieChartCanvas = $('#pieChart').get(0).getContext('2d')
+        var pieOptions     = {
+          maintainAspectRatio : false,
+          responsive : true,
+        }
+        var pieChart = new Chart(pieChartCanvas, {
+          type: 'pie',
+          data: pieData,
+          options: pieOptions
+        });
+
+        
+      // - TOTLE INCOME CHART
+
+
+      var barChartData = {
+      labels  : ['Football', 'Restaurant', 'Snooker', 'Pool'],
+      datasets: [
+        {
+          label               : 'Total Income',
+          backgroundColor     : 'rgba(60,141,188,0.9)',
+          borderColor         : 'rgba(60,141,188,0.8)',
+          pointRadius          : false,
+          pointColor          : '#3b8bba', 
+          pointStrokeColor    : 'rgba(60,141,188,1)',
+          pointHighlightFill  : '#fff',
+          pointHighlightStroke: 'rgba(60,141,188,1)',
+          data                : {{totle_income}}
+        }
+        
+      ]
+      }
+      
+      var barChartCanvas = $('#barChart').get(0).getContext('2d')
+      var temp0 = barChartData.datasets[0]
+      barChartData.datasets[0] = temp0
+
+      var barChartOptions = {
+        responsive              : true,
+        maintainAspectRatio     : false,
+        datasetFill             : false,
+        scales: {
+          xAxes: [{
+            stacked: true,
+          }],
+          yAxes: [{
+            stacked: true
+        }]
+      }
+       
+      }
+
+      var barChart = new Chart(barChartCanvas, {
+        type: 'bar',
+        data: barChartData,
+        options: barChartOptions
+      });
+
+      
+      //- DAILY INCOME CHART -
+      //-------------
+      var dailyChartData = {
+      labels  : ['Football', 'Pool', 'Snooker', 'Restaurant'],
+      datasets: [
+        {
+          label               : 'Daily Income',
+          backgroundColor     : 'rgba(60,141,188,0.9)',
+          borderColor         : 'rgba(60,141,188,0.8)',
+          pointRadius         : false,
+          pointColor          : '#3b8bba', 
+          pointStrokeColor    : 'rgba(60,141,188,1)',
+          pointHighlightFill  : '#fff',
+          pointHighlightStroke: 'rgba(60,141,188,1)',
+          data                : {{daily_income}}
+        }
+        
+      ]
+      }
+      var dailyChartCanvas = $('#daily_chart').get(0).getContext('2d')
+      var temp0 = dailyChartData.datasets[0]
+      dailyChartData.datasets[0] = temp0
+
+      var dailyChartOptions = {
+        responsive              : true,
+        maintainAspectRatio     : false,
+        datasetFill             : false,
+        scales: {
+          xAxes: [{
+            stacked: true,
+          }],
+          yAxes: [{
+            stacked: true
+        }]
+      }
+       
+      }
+
+      var dailyChart = new Chart(dailyChartCanvas, {
+        type: 'bar',
+        data: dailyChartData,
+        options: dailyChartOptions
+      });
+
+      //- MONTHLY INCOME CHART -
+      //-------------
+      var monthlyChartData = {
+      labels  : ['Football', 'Pool', 'Snooker', 'Restaurant'],
+      datasets: [
+        {
+          label               : 'Monthly Income',
+          backgroundColor     : 'rgba(60,141,188,0.9)',
+          borderColor         : 'rgba(60,141,188,0.8)',
+          pointRadius          : false,
+          pointColor          : '#3b8bba', 
+          pointStrokeColor    : 'rgba(60,141,188,1)',
+          pointHighlightFill  : '#fff',
+          pointHighlightStroke: 'rgba(60,141,188,1)',
+          data                : {{monthly_income}}
+        }
+        
+      ]
+      }
+      var monthlyChartCanvas = $('#monthly_chart').get(0).getContext('2d')
+      var temp0 = monthlyChartData.datasets[0]
+      monthlyChartData.datasets[0] = temp0
+
+      var monthlyChartOptions = {
+        responsive              : true,
+        maintainAspectRatio     : false,
+        datasetFill             : false,
+        scales: {
+          xAxes: [{
+            stacked: true,
+          }],
+          yAxes: [{
+            stacked: true
+        }]
+      }
+       
+      }
+
+      var monthlyChart = new Chart(monthlyChartCanvas, {
+        type: 'bar',
+        data: monthlyChartData,
+        options: monthlyChartOptions
+      })
+          
+
+    });
+</script>
+<script>
+  // THE EXPENSE SECTIONS
+  // TOTAL EXPENSE 
+  $(document).ready(function(){
+    var pieData = {
+      labels:[
+          'FOOTBALL',
+          'RESTAURANT',
+          'SNOOKER',
+          'POOL'
+      ],
+      datasets:[
+        {
+          data:{{ totle_expense }},
+          backgroundColor : ['#17a2b8','#28a745','#dc3545','#ffc107']
+        }
+      ]
+    };
+    var pieChartCanvas = $('#expense').get(0).getContext('2d')
+      var pieOptions     = {
+        maintainAspectRatio : false,
+        responsive : true,
+      }
+      var pieChart = new Chart(pieChartCanvas, {
+        type: 'pie',
+        data: pieData,
+        options: pieOptions
+      });
+
+      
+    // - TOTLE EXPENSE CHART
+
+
+    var barChartData = {
+    labels  : ['Football', 'Restaurant', 'Snooker', 'Pool'],
+    datasets: [
+      {
+        label               : 'Total Expense',
+        backgroundColor     : 'rgba(60,141,188,0.9)',
+        borderColor         : 'rgba(60,141,188,0.8)',
+        pointRadius          : false,
+        pointColor          : '#3b8bba', 
+        pointStrokeColor    : 'rgba(60,141,188,1)',
+        pointHighlightFill  : '#fff',
+        pointHighlightStroke: 'rgba(60,141,188,1)',
+        data                : {{totle_expense}}
+      }
+      
+    ]
+    }
+    
+    var barChartCanvas = $('#expense_bar').get(0).getContext('2d')
+    var temp0 = barChartData.datasets[0]
+    barChartData.datasets[0] = temp0
+
+    var barChartOptions = {
+      responsive              : true,
+      maintainAspectRatio     : false,
+      datasetFill             : false,
+      scales: {
+        xAxes: [{
+          stacked: true,
+        }],
+        yAxes: [{
+          stacked: true
+      }]
+    }
+     
+    }
+
+    var barChart = new Chart(barChartCanvas, {
+      type: 'bar',
+      data: barChartData,
+      options: barChartOptions
+    });
+
+    
+    //- DAILY EXPENSE CHART -
+    //-------------
+    var dailyChartData = {
+    labels  : ['Football', 'Pool', 'Snooker', 'Restaurant'],
+    datasets: [
+      {
+        label               : 'Daily Expense',
+        backgroundColor     : 'rgba(60,141,188,0.9)',
+        borderColor         : 'rgba(60,141,188,0.8)',
+        pointRadius         : false,
+        pointColor          : '#3b8bba', 
+        pointStrokeColor    : 'rgba(60,141,188,1)',
+        pointHighlightFill  : '#fff',
+        pointHighlightStroke: 'rgba(60,141,188,1)',
+        data                : {{daily_Expense}}
+      }
+      
+    ]
+    }
+    var dailyChartCanvas = $('#daily_expense_chart').get(0).getContext('2d')
+    var temp0 = dailyChartData.datasets[0]
+    dailyChartData.datasets[0] = temp0
+
+    var dailyChartOptions = {
+      responsive              : true,
+      maintainAspectRatio     : false,
+      datasetFill             : false,
+      scales: {
+        xAxes: [{
+          stacked: true,
+        }],
+        yAxes: [{
+          stacked: true
+      }]
+    }
+     
+    }
+
+    var dailyChart = new Chart(dailyChartCanvas, {
+      type: 'bar',
+      data: dailyChartData,
+      options: dailyChartOptions
+    });
+
+    //- MONTHLY EXPENSE CHART -
+    //-------------
+    var monthlyChartData = {
+    labels  : ['Football', 'Pool', 'Snooker', 'Restaurant'],
+    datasets: [
+      {
+        label               : 'Monthly Expense',
+        backgroundColor     : 'rgba(60,141,188,0.9)',
+        borderColor         : 'rgba(60,141,188,0.8)',
+        pointRadius          : false,
+        pointColor          : '#3b8bba', 
+        pointStrokeColor    : 'rgba(60,141,188,1)',
+        pointHighlightFill  : '#fff',
+        pointHighlightStroke: 'rgba(60,141,188,1)',
+        data                : {{monthly_expense_Expense}}
+      }
+      
+    ]
+    }
+    var monthlyChartCanvas = $('#monthly_expense_chart').get(0).getContext('2d')
+    var temp0 = monthlyChartData.datasets[0]
+    monthlyChartData.datasets[0] = temp0
+
+    var monthlyChartOptions = {
+      responsive              : true,
+      maintainAspectRatio     : false,
+      datasetFill             : false,
+      scales: {
+        xAxes: [{
+          stacked: true,
+        }],
+        yAxes: [{
+          stacked: true
+      }]
+    }
+     
+    }
+
+    var monthlyChart = new Chart(monthlyChartCanvas, {
+      type: 'bar',
+      data: monthlyChartData,
+      options: monthlyChartOptions
+    })
+        
+
+  });
+</script>
+{% endblock custom_js %}

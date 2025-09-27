@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}
+SEPEHR | Edit Attendance
+{% endblock title%}
+{% block title_page %}
+Edit Attendance  
+{% endblock title_page %}
+{% block main_content %}
+<section class="content">
+  <div class="container-fluid">
+      <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Edit Attendance</h3>
+                <div class="card-tools">
+                  <div class="input-group input-group-sm" >
+                    {% url 'sepehr_hod:attendance' as attendance %}
+                    <a href="{{attendance}}" class="form-control float-left {% if request.path == attendance %} active {% endif %}" style="width: 100px; margin-right: 10px;">Attendance</a>
+                    {% url 'sepehr_hod:attendance_list' as attendance_list %}
+                    <a href="{{attendance_list}}" class="form-control float-left {% if request.path == attendance_list %} active {% endif %}" style="width: 150px; margin-right: 10px;">Attendance List</a>
+                    <input type="text" id="income_search" name="income_search" style="width: 100px;" class="form-control float-left" placeholder="Search Name">
+                    
+                    <div class="input-group-append">
+                      <button type="submit" class="btn btn-default">
+                        <i class="fas fa-search"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="input-group input-group-sm" style="width: 150px;">
+                  
+                </div>
+
+              </div>
+              
+              <!-- /.card-header
+               -->
+
+              <div class="card-body table-responsive p-0">
+                  <table class="table table-hover text-nowrap">
+                    <thead>
+                      <tr>
+                        <th>Employee ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                     <tr>
+                       <td> {{edit_atten.id}}</td>
+                       <td> {{edit_atten.staff_id.first_name}}</td>
+                       <td>{{edit_atten.staff_id.last_name}}</td>
+                       <td><input onclick="show()" id="present" {% if edit_atten.present == True %} value="True"  checked {% endif %} {% if edit_atten.present == False %} value="False" {% endif %} name="present" type="checkbox"></td>
+                       <td><input id="date" name="date" type="date" value="{{edit_atten.date | date:'Y-m-d'}}"></td>
+                       
+  
+                     </tr>
+                     
+                    </tbody>
+  
+                  </table>
+                  <div class="form-group">
+                    <input type="hidden" value="{{edit_atten.id}}" name="staff_id" id="staff_id">
+                    <input type="submit" id="update" value="update"  class="btn btn-info btn-block" >
+                  </div>
+              </div>
+              
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+  </div>
+</section>
+{% endblock main_content %}
+{% block custom_js %}
+<script>
+  
+  $(document).ready(function(){
+    $("#update").on('click',function(){
+      console.log('Hello')
+      var status = document.getElementById('present').checked;
+      var date = document.getElementById('date').value;
+      var staff_id = document.getElementById('staff_id').value;
+      console.log(date)
+      console.log(status)
+      console.log(staff_id)
+      $.ajax({
+        url:'{% url "sepehr_hod:attendance_edit_save" %}',
+        type: 'POST',
+        data:{status:status,date:date,staff_id:staff_id}
+      })
+      .done(function(response){
+        if (response == "Success"){
+          alert("Sucessfully Update")
+          var urll = '{% url "sepehr_hod:attendance_list" %}';
+          document.location.href = urll
+        }
+        else{
+          alert("Failed")
+        }
+      })
+      .fail(function(){
+        console.log("Failed")
+      })
+    })
+  })
+
+ 
+</script>
+{% endblock custom_js %}
+

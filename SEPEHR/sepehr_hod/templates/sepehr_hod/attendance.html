@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% block title %}
+SEPEHR | Staff Attendance
+{% endblock title%}
+{% block title_page %}
+Staff Attendance 
+{% endblock title_page %}
+{% block main_content %}
+<section class="content">
+  <div class="container-fluid">
+      <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header" >
+                <h2 class="card-title">Staff Attendance</h2>
+                <nav class="navbar navbar-expand-sm bg-light justify-content-end" style="height: 30px;margin-right:-20px;">
+                  <ul class="nav navbar nav-pills nav-sidebar justify-content-end">
+                    <li class="nav-item" style="margin: 5px;">
+                      {% url 'sepehr_hod:attendance_list' as attendance_list %}
+                      <a href="{{attendance_list}}" class="nav-link {% if request.path == attendance_list %} active {% endif %}">
+                        <p>
+                          Staff Attendance List  
+                        </p>
+                      </a>
+                    </li>
+                    <li class="nav-item" style="margin: 5px;">
+                      {% url 'sepehr_hod:attendance' as attendance %}
+                      <a href="{{attendance}}" class="nav-link {% if request.path == attendance %} active {% endif %}">
+                        <p>
+                          Staff Attendance 
+                        </p>
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+              
+              <!-- /.card-header -->
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover text-nowrap">
+                  <thead>
+                    <tr>
+                      <th>Employee ID</th>
+                      <th>First Name</th>
+                      <th>Last Name</th>
+                      <th>Present</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="test">
+                   <!-- {% for i in staff %}
+                   <tr>
+                     <td><input id="first_name"  type="text" value="{{i.first_name}}" disabled>{{id.first_name}}</td>
+                     <td><input type="text" value="{{i.last_name}}" disabled>{{id.last_name}}</td>
+                     <td><input type="checkbox" ></td>
+                     <td><input type="text" value="{{date}}" disabled></td>
+                     <td><input type="submit" value="submit" on="save_data()" id="save" class="btn btn-info" ></td>
+
+                   </tr>
+                   {% endfor %}  -->
+                  </tbody>
+                </table>
+                
+              </div>
+              <div class="form-footer">
+                <button id='save_data' class='btn btn-info btn-block' type='button'>save data</button>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+  </div>
+</section>
+{% endblock main_content %}
+{% block custom_js %}
+<script>
+  var staff = {{staff | safe }};
+  var div_data= "";
+  var datee = {{ date|date:'Y-m-d'}}
+  console.log(datee)
+  var staff_id = []
+  var checkbox = []
+  var i;
+  for(i in staff){
+    div_data += "<tr>";
+    
+    div_data += "<td>"+staff[i]['id']+"</td>";
+    div_data += "<td>"+staff[i]['first_name']+"</td>";
+    div_data += "<td>"+staff[i]['last_name']+"</td>";
+    div_data += "<td><input name='test[]' value='"+staff[i]['id']+"' id='present' type='checkbox' checked></td>";
+    div_data += "<td><span>{{ date|date:'Y-m-d'}}</span></td>";
+    div_data += "</tr>";
+    var value_test = document.getElementById('present');
+    
+    
+    
+  }
+  div_data += "";
+
+
+  $("#test").html(div_data);
+  $(document).on('click',"#save_data", function(){
+    $(this).attr("disabled","disabled") 
+    $(this).text("Employee Attendance is saved...")   
+    console.log($("input[name='test[]']").val());
+    var staff_data = $("input[name='test[]']").map(function (){
+      if($(this).is(":checked")){
+        return {"id":$(this).val(), "staff":"Present"};
+      } 
+      else{
+        return {"id":$(this).val(),"staff":"Absent"}
+      }
+      
+    }).get();
+    staff_data=JSON.stringify(staff_data)
+    $.ajax({
+              url:'{% url "sepehr_hod:attendance_save" %}',
+              type:'POST',
+              data:{staff_ids:staff_data},
+          })
+    .done(function(response) {
+      if(response == "OK"){
+        alert("data saved")
+      }
+      else if(response == "exists") {
+        alert("Data Already Exists")
+      }
+      else{
+        alert("error in data")
+      }
+    })
+    .fail(function() {
+      console.log("Failed")
+      
+    })
+    console.log(staff_data)
+      
+  });
+
+
+ 
+</script>
+{% endblock custom_js %}
